@@ -512,7 +512,12 @@ test_entry_every_module_starts() {
             fail "$n: errors while starting"
         fi
         grep -q '^CALL' "$ZMOCK_LOG" || fail "$n: no dialog opened"
-        if grep -q '^CALL.*--error' "$ZMOCK_LOG"; then fail "$n: showed an error: $(grep '^TEXT' "$ZMOCK_LOG" | tail -1)"; fi
+        # A module may stop at the dependency check when the host lacks a tool
+        # (e.g. cabextract); that is it starting correctly, not an error.
+        if grep -q '^CALL.*--error' "$ZMOCK_LOG" \
+            && ! grep '^TEXT' "$ZMOCK_LOG" | tail -1 | grep -q 'required tools are missing'; then
+            fail "$n: showed an error: $(grep '^TEXT' "$ZMOCK_LOG" | tail -1)"
+        fi
     done
 }
 

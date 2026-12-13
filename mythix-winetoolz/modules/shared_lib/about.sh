@@ -128,7 +128,7 @@ MODEOF
 while true; do
     CHOICE=$(zenity --list \
         --title="$(wt_title "$MODULE")" \
-        --text="$(printf '<tt>winetoolz  v%s  —  a GUI Wine toolkit\n\nAuthor : blu2442\nLicense: MIT\n\nWhat would you like to view?</tt>' "$WT_VERSION")" \
+        --text="$(printf '<tt>winetoolz  v%s  —  a GUI Wine toolkit\n\nAuthor : blu2442\nLicense: GPL-2.0\n\nWhat would you like to view?</tt>' "$WT_VERSION")" \
         --column="Tag" --column="Section" --column="Description" \
         --hide-column=1 --print-column=1 \
         --width=600 --height=300 \
